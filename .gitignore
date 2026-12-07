@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Local environment & secrets
+.env
+.env.local
+.env.*.local
+*.local
+
+# Test artifacts
+coverage/
+playwright-report/
+test-results/
+
+# Supabase local temp
+supabase/.temp/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Private submission docs with credentials (keep outside repo)
+laporan/*_Privat.docx
+laporan/*_PRIVAT.docx

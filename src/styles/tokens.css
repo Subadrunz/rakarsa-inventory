@@ -1,0 +1,62 @@
+:root {
+  /* Palette — Rakarsa Gudang Workbench (sesuai docs/DESAIN.md & desain/Barang.html) */
+  --bg-canvas: #f5f6f3;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f6f3;
+  --bg-hover: #f8faf8;
+  --bg-selected: #eef4f0;
+
+  --nav-bg: #173c34;
+  --nav-bg-hover: #214a40;
+  --nav-bg-active: #2f554a;
+  --nav-accent: #cde39b;
+  --nav-mark: #d7eba6;
+  --nav-text: #c9d9d3;
+  --nav-text-muted: #b6cbc3;
+  --nav-border: #3d5d54;
+
+  --text-primary: #182c27;
+  --text-secondary: #43574e;
+  --text-muted: #52655c;
+  --text-inverse: #ffffff;
+
+  --border-default: #d6ded8;
+  --border-strong: #bcc8c0;
+  --border-row: #dfe5df;
+
+  --brand-primary: #215243;
+  --brand-primary-hover: #194235;
+  --brand-primary-active: #14362b;
+  --brand-focus-ring: #215243;
+
+  --danger-bg: #fbe9e6;
+  --danger-border: #e5b7af;
+  --danger-text: #882d20;
+  --danger-solid: #9a3022;
+  --danger-solid-hover: #7f2519;
+
+  --warning-bg: #fff0cc;
+  --warning-border: #e7cb86;
+  --warning-text: #6b4306;
+
+  --success-bg: #edf5eb;
+  --success-border: #c2dcc0;
+  --success-text: #234b29;
+
+  --info-bg: #ebf2f5;
+  --info-border: #bfd3dc;
+  --info-text: #1c4c5c;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing & Radii (kelipatan 4px) */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --sidebar-width: 212px;
+  --shadow-dialog: 0 18px 42px rgba(24, 44, 39, 0.16), 0 2px 8px rgba(24, 44, 39, 0.08);
+  --shadow-popover: 0 8px 20px rgba(24, 44, 39, 0.1);
+}
