@@ -19,7 +19,7 @@ Aplikasi web inventaris gudang kampus berbasis React, TypeScript, Vite, dan Supa
 ## Lingkungan & perintah yang diuji
 - **Runtime terverifikasi:** Node.js `v22.19.0`, npm `10.9.3` (memenuhi syarat Node.js `22.12+` LTS).
 - **Proyek Supabase:** `rakarsa-inventory` (`ap-southeast-1`, PostgreSQL 17).
-- **URL produksi Cloudflare Pages:** `[menunggu deploy pertama Cloudflare Pages sesuai docs/HOSTING.md]`.
+- **URL produksi Cloudflare Pages:** `https://rakarsa-inventory.pages.dev` (terhubung ke branch `main`).
 
 ### Instalasi dan menjalankan lokal
 Salin `.env.example` menjadi `.env.local` dan isi `VITE_SUPABASE_URL` serta `VITE_SUPABASE_PUBLISHABLE_KEY` dari proyek Supabase Anda.

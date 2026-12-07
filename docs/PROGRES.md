@@ -37,6 +37,10 @@
   - `npx playwright test tests/e2e/full_qa_and_screenshots.spec.ts --project=desktop` — **LULUS** (**12 tangkapan layar aktual `S01–S10`** tersimpan di `laporan/screenshots/` dan sudah ditinjau visual).
   - `npm run build` (`tsc -b && vite build`) — **LULUS** (`dist/index.html`, tanpa `404.html` untuk SPA Cloudflare Pages).
   - `laporan/Dokumentasi_Inventory.docx` — **DIPERBARUI** dengan 12 bukti gambar aktual `S01–S10`, caption standar, dan rekap hasil aktual (tanpa kata sandi di repo).
-- **Tertunda (tindakan eksternal pemilik):**
-  - Push repo ke GitHub dan deploy frontend ke **Cloudflare Pages** sesuai `docs/HOSTING.md`, lalu jalankan verifikasi `Q12` pada URL HTTPS publik di browser privat.
-  - Salin `laporan/Dokumentasi_Inventory.docx` ke folder pengumpulan **di luar repo**, lengkapi URL HTTPS produksi + kata sandi demo pada salinan privat tersebut sebelum diserahkan.
+- **Hasil uji produksi HTTPS Cloudflare Pages (`https://rakarsa-inventory.pages.dev`):**
+  - Deployment `6e7213c0` aktif (`https://rakarsa-inventory.pages.dev`).
+  - Uji Q12 tahap pertama (`tests/e2e/q12_production.spec.ts`): HTTPS aktif, login 3 akun (Admin, Petugas, Auditor) berhasil, refresh langsung rute detail `/barang/:id` pulih tanpa 404, penolakan `/akses` untuk Auditor tampil benar.
+  - **Temuan & perbaikan keamanan F01 (Back setelah Logout):** ditemukan Chrome BFCache memulihkan tampilan `Ringkasan` saat menekan tombol Back sesudah logout. Diperbaiki dengan menambahkan `pageshow` BFCache guard di `src/app/AuthContext.tsx` serta `public/_headers` (`Cache-Control: no-store, max-age=0` untuk HTML). Menunggu `git push` untuk redeploy otomatis Cloudflare Pages dan re-run Q12 final.
+- **Tindakan akhir pemilik:**
+  - Jalankan `git push` agar perbaikan BFCache otomatis ter-deploy ke `https://rakarsa-inventory.pages.dev`, lalu pastikan **Site URL** di Supabase Authentication → URL Configuration diisi `https://rakarsa-inventory.pages.dev`.
+  - Salin `laporan/Dokumentasi_Inventory.docx` ke folder pengumpulan **di luar repo** dan isi 3 kata sandi demo pada salinan privat tersebut sebelum diserahkan.

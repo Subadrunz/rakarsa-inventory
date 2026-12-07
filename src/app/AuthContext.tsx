@@ -115,8 +115,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
     });
 
+    // Proteksi BFCache (F01/Q01): jika halaman dipulihkan dari Back-Forward Cache setelah logout,
+    // verifikasi ulang sesi aktual dari Supabase agar data privat tidak pernah tampil kembali.
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      void supabase.auth.getSession().then(({ data }) => {
+        if (!mounted) return;
+        const freshSession = data.session;
+        activeUserIdRef.current = freshSession?.user.id ?? null;
+        setSession(freshSession);
+        if (!freshSession) {
+          setAccess(null);
+          setAccessError(null);
+          if (window.location.pathname !== '/login') {
+            window.location.replace('/login');
+          }
+        } else {
+          void fetchMyPermissions(freshSession.user.id);
+        }
+      });
+    };
+
+    window.addEventListener('pageshow', handlePageShow);
+
     return () => {
       mounted = false;
+      window.removeEventListener('pageshow', handlePageShow);
       subscription.unsubscribe();
     };
   }, [fetchMyPermissions]);
